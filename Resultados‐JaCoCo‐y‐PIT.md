@@ -31,6 +31,7 @@ Resultado relevante:
 | Cobertura requerida            |       80% |
 
 Por lo tanto, el proyecto supera el porcentaje mínimo establecido.
+<img width="1143" height="477" alt="image" src="https://github.com/user-attachments/assets/f7400ba1-df64-4a2e-af61-6041413dae46" />
 
 ---
 
