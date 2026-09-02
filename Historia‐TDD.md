@@ -22,4 +22,6 @@ private static final int ADULT_AGE = 18;
 private static final int MAX_AGE = 120;
 </code></pre><p>Esto mejora la legibilidad y facilita futuros cambios.</p><hr><h2>10. Resultado del proceso TDD</h2><p>El proceso permitió pasar de una implementación inicial sencilla a una solución con:</p><ul><li><p>21 pruebas unitarias y basadas en propiedades.</p></li><li><p>8 propiedades jqwik.</p></li><li><p>Cobertura de código superior al 80%.</p></li><li><p>Mutation score superior al 60%.</p></li><li><p>Reglas de negocio claramente identificadas.</p></li><li><p>Valores límite cubiertos.</p></li><li><p>Código refactorizado y más legible.</p></li></ul><p>El uso de TDD permitió detectar los errores antes de continuar con la implementación de las siguientes reglas.</p></body></html><!--EndFragment-->
 </body>
+<img width="1917" height="1065" alt="image" src="https://github.com/user-attachments/assets/5f8e0998-38e3-40d8-8548-08fa65ae976b" />
+
 </html>
