@@ -11,6 +11,7 @@ El reporte generado se encuentra en:
 ```text
 registraduria/target/site/jacoco/index.html
 ```
+<img width="1482" height="442" alt="image" src="https://github.com/user-attachments/assets/4989ba33-bd54-4238-b2a6-4c86fa827d0a" />
 
 ---
 
@@ -31,7 +32,8 @@ Resultado relevante:
 | Cobertura requerida            |       80% |
 
 Por lo tanto, el proyecto supera el porcentaje mínimo establecido.
-<img width="1482" height="442" alt="image" src="https://github.com/user-attachments/assets/4989ba33-bd54-4238-b2a6-4c86fa827d0a" />
+<img width="777" height="336" alt="image" src="https://github.com/user-attachments/assets/2c7f2bc0-db35-4879-b233-e66c2e4f9e45" />
+
 ---
 
 ## 3. Código no cubierto
