@@ -31,8 +31,7 @@ Resultado relevante:
 | Cobertura requerida            |       80% |
 
 Por lo tanto, el proyecto supera el porcentaje mínimo establecido.
-<img width="1143" height="477" alt="image" src="https://github.com/user-attachments/assets/f7400ba1-df64-4a2e-af61-6041413dae46" />
-
+<img width="1482" height="442" alt="image" src="https://github.com/user-attachments/assets/4989ba33-bd54-4238-b2a6-4c86fa827d0a" />
 ---
 
 ## 3. Código no cubierto
