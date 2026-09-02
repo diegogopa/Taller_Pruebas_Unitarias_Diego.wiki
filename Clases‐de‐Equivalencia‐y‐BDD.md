@@ -1,38 +1,225 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Clases de Equivalencia y BDD</h1><h2>1. Clases de equivalencia</h2><p>Las clases de equivalencia permiten dividir los posibles valores de entrada en grupos que deberían producir un comportamiento equivalente.</p><p>Para este proyecto se identificaron las siguientes clases.</p><hr><h2>2. Matriz de clases de equivalencia</h2>
-Clase | Condición | Representante | Resultado
--- | -- | -- | --
-CE1 | Persona nula | null | INVALID
-CE2 | ID inválido | 0 | INVALID
-CE3 | ID negativo | -1 | INVALID
-CE4 | Persona fallecida | alive = false | DEAD
-CE5 | Edad negativa | -1 | INVALID_AGE
-CE6 | Menor de edad | 17 | UNDERAGE
-CE7 | Adulto válido | 18 | VALID
-CE8 | Adulto válido dentro del límite | 120 | VALID
-CE9 | Edad superior al límite | 121 | INVALID_AGE
-CE10 | ID duplicado | ID previamente registrado | DUPLICATED
+# Clases de Equivalencia y BDD
 
-<hr><h1>4. Reglas de negocio</h1><p>Las reglas principales son:</p><h3>R1 – Persona nula</h3><pre><code class="language-text">Person == null
-</code></pre><p>Resultado:</p><pre><code class="language-text">INVALID
-</code></pre><h3>R2 – ID inválido</h3><pre><code class="language-text">ID &lt;= 0
-</code></pre><p>Resultado:</p><pre><code class="language-text">INVALID
-</code></pre><h3>R3 – Persona fallecida</h3><pre><code class="language-text">alive == false
-</code></pre><p>Resultado:</p><pre><code class="language-text">DEAD
-</code></pre><h3>R4 – Edad inválida</h3><pre><code class="language-text">age &lt; 0 || age &gt; 120
-</code></pre><p>Resultado:</p><pre><code class="language-text">INVALID_AGE
-</code></pre><h3>R5 – Menor de edad</h3><pre><code class="language-text">0 &lt;= age &lt; 18
-</code></pre><p>Resultado:</p><pre><code class="language-text">UNDERAGE
-</code></pre><h3>R6 – ID duplicado</h3><p>Si el ID ya fue registrado:</p><pre><code class="language-text">DUPLICATED
-</code></pre><h3>R7 – Registro válido</h3><p>Una persona puede ser registrada cuando:</p><pre><code class="language-text">ID &gt; 0
+## 1. Clases de equivalencia
+
+Las clases de equivalencia permiten dividir los posibles valores de entrada en grupos que deberían producir un comportamiento equivalente.
+
+Para este proyecto se identificaron las siguientes clases.
+
+---
+
+## 2. Matriz de clases de equivalencia
+
+| Clase | Condición                       |             Representante | Resultado   |
+| ----- | -------------------------------- | -------------------------: | ----------- |
+| CE1   | Persona nula                     |                     `null` | INVALID     |
+| CE2   | ID inválido                      |                        `0` | INVALID     |
+| CE3   | ID negativo                      |                       `-1` | INVALID     |
+| CE4   | Persona fallecida                |            `alive = false` | DEAD        |
+| CE5   | Edad negativa                    |                       `-1` | INVALID_AGE |
+| CE6   | Menor de edad                    |                       `17` | UNDERAGE    |
+| CE7   | Adulto válido                    |                       `18` | VALID       |
+| CE8   | Adulto válido dentro del límite  |                      `120` | VALID       |
+| CE9   | Edad superior al límite          |                      `121` | INVALID_AGE |
+| CE10  | ID duplicado                     | ID previamente registrado | DUPLICATED  |
+
+---
+
+## 3. Valores límite
+
+El análisis de valores límite se realizó principalmente sobre la edad.
+
+El dominio válido establecido es:
+
+```text
+0 <= edad <= 120
+```
+
+Sin embargo, para el registro como votante se requiere:
+
+```text
+edad >= 18
+```
+
+Por lo tanto, los principales límites son:
+
+| Valor | Significado                   | Resultado   |
+| ----: | ------------------------------ | ----------- |
+|    -1 | Debajo del rango válido         | INVALID_AGE |
+|     0 | Límite inferior de edad         | UNDERAGE    |
+|    17 | Última edad de menor            | UNDERAGE    |
+|    18 | Primera edad de adulto          | VALID       |
+|   120 | Límite superior válido          | VALID       |
+|   121 | Primera edad fuera del rango    | INVALID_AGE |
+
+---
+
+## 4. Reglas de negocio
+
+Las reglas principales son:
+
+### R1 – Persona nula
+
+```text
+Person == null
+```
+
+Resultado:
+
+```text
+INVALID
+```
+
+### R2 – ID inválido
+
+```text
+ID <= 0
+```
+
+Resultado:
+
+```text
+INVALID
+```
+
+### R3 – Persona fallecida
+
+```text
+alive == false
+```
+
+Resultado:
+
+```text
+DEAD
+```
+
+### R4 – Edad inválida
+
+```text
+age < 0 || age > 120
+```
+
+Resultado:
+
+```text
+INVALID_AGE
+```
+
+### R5 – Menor de edad
+
+```text
+0 <= age < 18
+```
+
+Resultado:
+
+```text
+UNDERAGE
+```
+
+### R6 – ID duplicado
+
+Si el ID ya fue registrado:
+
+```text
+DUPLICATED
+```
+
+### R7 – Registro válido
+
+Una persona puede ser registrada cuando:
+
+```text
+ID > 0
 AND
 alive == true
 AND
-18 &lt;= age &lt;= 120
+18 <= age <= 120
 AND
 ID no registrado
-</code></pre><p>Resultado:</p><pre><code class="language-text">VALID
-</code></pre><hr><h1>5. Escenarios BDD</h1><p>Los escenarios se expresan mediante el formato:</p><p><strong>Given → When → Then</strong></p><hr><h2>Escenario 1: Registrar una persona válida</h2><p><strong>Given</strong> una persona viva, con ID válido y edad de 18 años o más.</p><p><strong>When</strong> se intenta registrar la persona.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">VALID</code>.</p><hr><h2>Escenario 2: Registrar una persona fallecida</h2><p><strong>Given</strong> una persona con un ID válido pero cuyo estado es <code inline="">alive = false</code>.</p><p><strong>When</strong> se intenta registrar.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">DEAD</code>.</p><hr><h2>Escenario 3: Registrar una persona menor de edad</h2><p><strong>Given</strong> una persona viva con una edad entre 0 y 17 años.</p><p><strong>When</strong> se intenta registrar.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">UNDERAGE</code>.</p><hr><h2>Escenario 4: Registrar una persona con edad inválida</h2><p><strong>Given</strong> una persona cuya edad es menor que 0 o mayor que 120.</p><p><strong>When</strong> se intenta registrar.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">INVALID_AGE</code>.</p><hr><h2>Escenario 5: Registrar una persona dos veces</h2><p><strong>Given</strong> una persona válida que ya fue registrada.</p><p><strong>When</strong> se intenta registrar nuevamente utilizando el mismo ID.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">DUPLICATED</code>.</p><hr><h2>Escenario 6: Registrar una persona con ID inválido</h2><p><strong>Given</strong> una persona cuyo ID es menor o igual a cero.</p><p><strong>When</strong> se intenta registrar.</p><p><strong>Then</strong> el sistema debe devolver <code inline="">INVALID</code>.</p><hr><h2>6. Importancia del análisis</h2><p>Las clases de equivalencia permitieron reducir el número de casos necesarios sin perder cobertura de las reglas principales.</p><p>Los valores límite fueron especialmente importantes porque los errores suelen aparecer precisamente en las fronteras entre las clases.</p><p>El uso combinado de equivalencia, valores límite y BDD permitió diseñar las pruebas desde el comportamiento esperado del sistema.</p></body></html><!--EndFragment-->
-</body>
-</html>
+```
+
+Resultado:
+
+```text
+VALID
+```
+
+---
+
+## 5. Escenarios BDD
+
+Los escenarios se expresan mediante el formato:
+
+**Given → When → Then**
+
+---
+
+### Escenario 1: Registrar una persona válida
+
+**Given** una persona viva, con ID válido y edad de 18 años o más.
+
+**When** se intenta registrar la persona.
+
+**Then** el sistema debe devolver `VALID`.
+
+---
+
+### Escenario 2: Registrar una persona fallecida
+
+**Given** una persona con un ID válido pero cuyo estado es `alive = false`.
+
+**When** se intenta registrar.
+
+**Then** el sistema debe devolver `DEAD`.
+
+---
+
+### Escenario 3: Registrar una persona menor de edad
+
+**Given** una persona viva con una edad entre 0 y 17 años.
+
+**When** se intenta registrar.
+
+**Then** el sistema debe devolver `UNDERAGE`.
+
+---
+
+### Escenario 4: Registrar una persona con edad inválida
+
+**Given** una persona cuya edad es menor que 0 o mayor que 120.
+
+**When** se intenta registrar.
+
+**Then** el sistema debe devolver `INVALID_AGE`.
+
+---
+
+### Escenario 5: Registrar una persona dos veces
+
+**Given** una persona válida que ya fue registrada.
+
+**When** se intenta registrar nuevamente utilizando el mismo ID.
+
+**Then** el sistema debe devolver `DUPLICATED`.
+
+---
+
+### Escenario 6: Registrar una persona con ID inválido
+
+**Given** una persona cuyo ID es menor o igual a cero.
+
+**When** se intenta registrar.
+
+**Then** el sistema debe devolver `INVALID`.
+
+---
+
+## 6. Importancia del análisis
+
+Las clases de equivalencia permitieron reducir el número de casos necesarios sin perder cobertura de las reglas principales.
+
+Los valores límite fueron especialmente importantes porque los errores suelen aparecer precisamente en las fronteras entre las clases.
+
+El uso combinado de equivalencia, valores límite y BDD permitió diseñar las pruebas desde el comportamiento esperado del sistema.
